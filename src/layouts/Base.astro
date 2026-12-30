@@ -1,0 +1,164 @@
+---
+import "../styles/global.css";
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+const { title, description, image = "/assets/galactic.webp" } = Astro.props;
+const pageTitle =
+  title === "Home"
+    ? "AstraForge Labs — Independent AI Research"
+    : title + " | AstraForge Labs";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ["/research/", "Research"],
+  ["/projects/", "Projects"],
+  ["/publications/", "Publications"],
+  ["/about/", "About"],
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#101113" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
+    <link rel="icon" href="/assets/icon.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="AstraForge Labs updates"
+      href="/rss.xml"
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "AstraForge Labs",
+        url: Astro.site?.href,
+        logo: new URL("/assets/emblem.webp", Astro.site).href,
+        sameAs: ["https://github.com/Astraforge-Labs"],
+      })}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/" aria-label="AstraForge Labs home">
+          <img src="/assets/icon.png" alt="" width="42" height="42" />
+          <span>
+            ASTRAFORGE <small>LABS</small>
+          </span>
+        </a>
+        <nav aria-label="Main navigation" class="desktop-nav">
+          {links.map(([url, label]) => (
+            <a
+              href={url}
+              aria-current={
+                Astro.url.pathname.startsWith(url) ? "page" : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="theme"
+            id="theme"
+            aria-label="Switch color theme"
+            title="Switch color theme"
+          >
+            ◐
+          </button>
+          <a class="nav-github" href="https://github.com/Astraforge-Labs">
+            GitHub <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <details class="mobile-nav">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            {links.map(([url, label]) => (
+              <a href={url}>{label}</a>
+            ))}
+            <a href="/contribute/">Contribute</a>
+            <a href="https://github.com/Astraforge-Labs">GitHub →</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img src="/assets/icon.png" width="42" height="42" alt="" />
+            <span>
+              ASTRAFORGE <small>LABS</small>
+            </span>
+          </a>
+          <p>Independent AI research. Open by design.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <a href="/research/">Research</a>
+          <a href="/projects/">Projects</a>
+          <a href="/publications/">Publications</a>
+          <a href="/updates/">Updates</a>
+        </div>
+        <div>
+          <h2>Organisation</h2>
+          <a href="/about/">About</a>
+          <a href="/contribute/">Contribute</a>
+          <a href="https://github.com/Astraforge-Labs">GitHub →</a>
+          <a href="/rss.xml">RSS feed</a>
+        </div>
+        <div>
+          <h2>Policies</h2>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms & licensing</a>
+          <a href="/security/">Responsible disclosure</a>
+          <a href="/ethics/">Research ethics</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© {new Date().getFullYear()} AstraForge Labs</span>
+        <span>Not-for-profit research initiative</span>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      try {
+        if (localStorage.getItem("af-theme") === "light")
+          root.dataset.theme = "light";
+      } catch {}
+      document.querySelector("#theme")?.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("af-theme", next);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

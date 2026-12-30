@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import EntryCard from "../components/EntryCard.astro";
+import { getCollection } from "astro:content";
+const research = (await getCollection("research"))
+  .filter((x) => x.data.featured)
+  .sort((a, b) => a.id.localeCompare(b.id));
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.id.localeCompare(b.id) * -1,
+);
+const publications = (await getCollection("publications")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<Base
+  title="Home"
+  description="AstraForge Labs is an independent, not-for-profit AI research initiative exploring machine intelligence, autonomous systems and open-source engineering."
+>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="signal"></span> Independent AI research
+      </p>
+      <h1>
+        Engineering the next frontier of <em>intelligence.</em>
+      </h1>
+      <p class="hero-description">
+        An independent, not-for-profit research initiative exploring machine
+        intelligence, autonomous systems and the future of human–AI
+        collaboration.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="/research/">
+          Explore our research <span aria-hidden="true">→</span>
+        </a>
+        <a class="button secondary" href="/projects/">
+          Open-source projects <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="/assets/emblem.webp"
+        alt="AstraForge Labs gold and titanium emblem"
+        width="750"
+        height="750"
+        fetchpriority="high"
+      />
+      <span class="visual-caption">OPEN SCIENCE · OPEN SOURCE</span>
+    </div>
+  </section>
+  <div class="principles wrap">
+    <span>Independent by conviction.</span>
+    <span>Open by design.</span>
+    <span>Built for public benefit.</span>
+  </div>
+  <section class="section wrap">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Research agenda</p>
+        <h2>Questions worth asking.</h2>
+      </div>
+      <a class="text-link" href="/research/">
+        All research directions →
+      </a>
+    </div>
+    <div class="cards three">
+      {research.map((entry) => (
+        <EntryCard entry={entry} />
+      ))}
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Open-source engineering</p>
+          <h2>Research through building.</h2>
+        </div>
+        <a class="text-link" href="/projects/">
+          All projects →
+        </a>
+      </div>
+      <div class="cards two">
+        {projects.map((entry) => (
+          <EntryCard entry={entry} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Publications</p>
+        <h2>Ideas in the open.</h2>
+      </div>
+      <a class="text-link" href="/publications/">
+        Publication archive →
+      </a>
+    </div>
+    <div class="cards two">
+      {publications.map((entry) => (
+        <EntryCard entry={entry} />
+      ))}
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="callout">
+      <div>
+        <p class="eyebrow">Collaborate</p>
+        <h2>Intelligence should not have gatekeepers.</h2>
+        <p>
+          We welcome thoughtful questions, reproducible experiments and
+          open-source contributions.
+        </p>
+      </div>
+      <a class="button primary" href="/contribute/">
+        Get involved →
+      </a>
+    </div>
+  </section>
+</Base>

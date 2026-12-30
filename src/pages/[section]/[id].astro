@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+export async function getStaticPaths() {
+  const kinds = ["research", "projects", "publications"] as const;
+  return (
+    await Promise.all(
+      kinds.map(async (kind) =>
+        (await getCollection(kind)).map((entry) => ({
+          params: { section: kind, id: entry.id },
+          props: { entry },
+        })),
+      ),
+    )
+  ).flat();
+}
+interface Props {
+  entry: CollectionEntry<"research" | "projects" | "publications">;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = entry.data.date.toISOString().slice(0, 10);
+const section = entry.collection[0].toUpperCase() + entry.collection.slice(1);
+const readTime = Math.max(
+  1,
+  Math.ceil((entry.body || "").split(/\s+/).length / 220),
+);
+---
+
+<Base title={entry.data.title} description={entry.data.summary}>
+  <div class="wrap">
+    <header class="page-top">
+      <a class="breadcrumb" href={`/${entry.collection}/`}>
+        ← {section}
+      </a>
+      <p class="eyebrow">
+        {entry.data.category} · {entry.data.status}
+      </p>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+      <div class="article-meta">
+        <span>{entry.data.author}</span>
+        <time datetime={date}>
+          {new Intl.DateTimeFormat("en-GB", {
+            dateStyle: "long",
+            timeZone: "UTC",
+          }).format(entry.data.date)}
+        </time>
+        <span>{readTime} min read</span>
+      </div>
+    </header>
+    <article class="article">
+      <Content />
+      {entry.data.repository && (
+        <a href={entry.data.repository} class="button primary">
+          View GitHub repository →
+        </a>
+      )}
+    </article>
+  </div>
+</Base>

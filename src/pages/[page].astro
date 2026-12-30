@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+const pages = {
+  about: {
+    title: "About",
+    heading: "Independent by conviction.",
+    description:
+      "AstraForge Labs is an independent, not-for-profit AI research initiative, not a claim of registered nonprofit status.",
+    blocks: [
+      [
+        "Mission",
+        "Explore machine intelligence and build open tools that make emerging technology accessible and useful.",
+      ],
+      [
+        "Open by design",
+        "We aim to publish transparent methods, source code and limitations. Our agenda includes machine reasoning, autonomous agents, responsible engineering and the societal implications of AI.",
+      ],
+      [
+        "Public benefit",
+        "Our intention is to prioritise research and accessible innovation. We do not claim institutional affiliations, funding, accreditation or research outcomes that have not been established.",
+      ],
+    ],
+  },
+  contribute: {
+    title: "Contribute",
+    heading: "Build in the open.",
+    description:
+      "Join the conversation through public repositories, reproducible experiments and thoughtful research questions.",
+    blocks: [
+      [
+        "Contribute code",
+        "Review project documentation and existing issues before proposing a change. Keep contributions focused, include tests where applicable and follow each repository’s licence.",
+      ],
+      [
+        "Propose research",
+        "Share a well-defined question, evaluation method, relevant references and anticipated limitations via the relevant project repository.",
+      ],
+      [
+        "Report security concerns",
+        "Follow the responsible disclosure instructions for the affected repository. Avoid posting sensitive information publicly.",
+      ],
+    ],
+  },
+  privacy: {
+    title: "Privacy",
+    heading: "Privacy notice",
+    description:
+      "This static website is designed to operate without accounts, forms or analytics.",
+    blocks: [
+      [
+        "Website information",
+        "The site itself does not solicit personal details or use tracking cookies. A local browser preference stores the selected colour theme. Hosting infrastructure may process request information such as IP addresses for delivery and security.",
+      ],
+      [
+        "External services",
+        "Links to GitHub and other external services are governed by their respective policies. We do not control their handling of data.",
+      ],
+      [
+        "Changes",
+        "This notice should be reviewed when analytics, forms or other data-processing functionality is introduced.",
+      ],
+    ],
+  },
+  terms: {
+    title: "Terms & licensing",
+    heading: "Terms & licensing",
+    description:
+      "Information on using the site and its linked open-source projects.",
+    blocks: [
+      [
+        "Research and software",
+        "Information is provided for informational purposes, without guarantees of accuracy, availability or fitness. Experimental software may have limitations. Review the project documentation and licence before using it.",
+      ],
+      [
+        "Licences",
+        "Each repository carries its own licence. Website code is licensed separately under MIT. Logos, names and branding are not included in the source-code licence.",
+      ],
+      [
+        "External links",
+        "Links do not imply partnership, endorsement or control of third-party services.",
+      ],
+    ],
+  },
+  security: {
+    title: "Responsible disclosure",
+    heading: "Security and disclosure",
+    description: "Help us address security issues responsibly.",
+    blocks: [
+      [
+        "Report a vulnerability",
+        "Use the private vulnerability-reporting option or SECURITY.md instructions in the relevant GitHub repository when available. Do not put credentials, private data or exploit details into a public issue.",
+      ],
+      [
+        "Scope",
+        "Test only systems and environments for which you have explicit permission. Avoid accessing other people’s information, disrupting services or attempting social engineering.",
+      ],
+      [
+        "Coordination",
+        "Provide a concise description, reproducible steps in an authorised environment, and information needed to evaluate the issue. Do not assume a bounty or response-time guarantee.",
+      ],
+    ],
+  },
+  ethics: {
+    title: "Research ethics",
+    heading: "Research with responsibility.",
+    description: "Principles for proposed research and engineering work.",
+    blocks: [
+      [
+        "Evidence and transparency",
+        "Separate measured results from interpretations and speculative ideas. Document methodology, limitations, model versions and reproducibility where feasible.",
+      ],
+      [
+        "Consent and privacy",
+        "Use authorised data and environments, minimise personal information and obtain appropriate consent and review for participant research.",
+      ],
+      [
+        "Safety and oversight",
+        "Evaluate potential harms, restrict consequential actions, respect permissions and publish findings with consideration of misuse risks.",
+      ],
+    ],
+  },
+};
+export function getStaticPaths() {
+  return ["about", "contribute", "privacy", "terms", "security", "ethics"].map(
+    (page) => ({ params: { page } }),
+  );
+}
+const page = Astro.params.page as keyof typeof pages;
+const item = pages[page];
+---
+
+<Base title={item.title} description={item.description}>
+  <div class="wrap">
+    <header class="page-top">
+      <p class="eyebrow">{item.title}</p>
+      <h1>{item.heading}</h1>
+      <p>{item.description}</p>
+    </header>
+    <div class="article">
+      {item.blocks.map(([heading, copy]) => (
+        <section>
+          <h2>{heading}</h2>
+          <p>{copy}</p>
+        </section>
+      ))}
+      {page === "contribute" && (
+        <a class="button primary" href="https://github.com/Astraforge-Labs">
+          Explore repositories →
+        </a>
+      )}
+      {page === "security" && (
+        <a href="https://github.com/Astraforge-Labs">
+          Find the relevant repository →
+        </a>
+      )}
+    </div>
+  </div>
+</Base>
