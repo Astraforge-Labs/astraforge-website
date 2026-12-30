@@ -1,0 +1,64 @@
+---
+// Three metal plates cut from the emblem, each with its way in and its way out.
+const plates = [
+  ["c1", "-46%", "-30%", "-24deg", "-34%", "-22%", "-14deg", ".1s"],
+  ["c2", "-60%", "36%", "30deg", "-40%", "26%", "20deg", ".25s"],
+  ["c3", "52%", "18%", "20deg", "38%", "8%", "12deg", "0s"],
+];
+---
+
+<div
+  class="em a"
+  style="--n:zoom"
+  role="img"
+  aria-label="AstraForge Labs emblem: a metal letter A around a star"
+>
+  <svg viewBox="0 0 1650 1200" aria-hidden="true">
+    <defs>
+      <linearGradient id="ag" x1="0" x2="1">
+        <stop offset="0" stop-color="#ff8a2a" stop-opacity="0" />
+        <stop offset=".22" stop-color="#ff9a3c" />
+        <stop offset=".5" stop-color="#fff6e0" />
+        <stop offset=".78" stop-color="#ff9a3c" />
+        <stop offset="1" stop-color="#ff8a2a" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="tg">
+        <stop offset="0" stop-color="#ff9a3c" stop-opacity="0" />
+        <stop offset="1" stop-color="#ffd48a" />
+      </linearGradient>
+    </defs>
+    <path
+      class="ld"
+      style="--ln:draw;--ll:.7s;--ld:2.2s;filter:drop-shadow(0 0 14px rgba(255,140,40,.8))"
+      pathLength="1"
+      stroke-dasharray="1"
+      d="M-75 730 A 926 926 0 0 1 1711 730"
+      fill="none"
+      stroke="url(#ag)"
+      stroke-width="8"
+    />
+    <path
+      class="ld"
+      style="--ln:fade;--ll:1s"
+      d="M-30 884 C 200 800 480 752 818 727 L 818 733 C 480 768 210 812 -30 884Z"
+      fill="url(#tg)"
+    />
+  </svg>
+  {plates.map(([c, x, y, q, sx, sy, sq, late]) => (
+    <div
+      class="sh a"
+      style={`--n:out;--f:12%;--t:92%;--x:${sx};--y:${sy};--q:${sq}`}
+    >
+      <div class="ld" style={`--ln:in;--ll:${late};--x:${x};--y:${y};--q:${q}`}>
+        <img
+          class={c}
+          src="/assets/metal.webp"
+          alt=""
+          width="1650"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  ))}
+</div>

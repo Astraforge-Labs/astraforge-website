@@ -1,33 +1,50 @@
 ---
 import "../styles/global.css";
+import Mark from "../components/Mark.astro";
 interface Props {
   title: string;
   description: string;
   image?: string;
+  flight?: boolean;
 }
-const { title, description, image = "/assets/galactic.webp" } = Astro.props;
+const {
+  title,
+  description,
+  image = "/assets/share.jpg",
+  flight = false,
+} = Astro.props;
 const pageTitle =
   title === "Home"
-    ? "AstraForge Labs — Independent AI Research"
+    ? "AstraForge Labs: open tools for better days"
     : title + " | AstraForge Labs";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const links = [
-  ["/research/", "Research"],
   ["/projects/", "Projects"],
-  ["/publications/", "Publications"],
+  ["/research/", "Research"],
+  ["/publications/", "Notes"],
   ["/about/", "About"],
+  ["/contribute/", "Join in"],
 ];
+const here = (url: string) =>
+  Astro.url.pathname.startsWith(url) ? "page" : undefined;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#101113" />
+    <meta name="theme-color" content="#05070b" />
+    <link
+      rel="preload"
+      href="/fonts/mona-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -56,109 +73,59 @@ const links = [
       })}
     />
   </head>
-  <body>
+  <body class:list={{ flight }}>
     <a href="#main" class="skip">
       Skip to content
     </a>
-    <header class="site-header">
-      <div class="nav-shell">
-        <a class="brand" href="/" aria-label="AstraForge Labs home">
-          <img src="/assets/icon.png" alt="" width="42" height="42" />
-          <span>
-            ASTRAFORGE <small>LABS</small>
-          </span>
-        </a>
-        <nav aria-label="Main navigation" class="desktop-nav">
+    <header class="bar">
+      <a class="logo" href="/" aria-label="AstraForge Labs home">
+        <Mark />
+        <span>
+          ASTRAFORGE <b>LABS</b>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        {links.map(([url, label]) => (
+          <a href={url} aria-current={here(url)}>
+            {label}
+          </a>
+        ))}
+        <a href="https://github.com/Astraforge-Labs">GitHub</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
           {links.map(([url, label]) => (
-            <a
-              href={url}
-              aria-current={
-                Astro.url.pathname.startsWith(url) ? "page" : undefined
-              }
-            >
+            <a href={url} aria-current={here(url)}>
               {label}
             </a>
           ))}
+          <a href="https://github.com/Astraforge-Labs">GitHub</a>
         </nav>
-        <div class="nav-actions">
-          <button
-            class="theme"
-            id="theme"
-            aria-label="Switch color theme"
-            title="Switch color theme"
-          >
-            ◐
-          </button>
-          <a class="nav-github" href="https://github.com/Astraforge-Labs">
-            GitHub <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <details class="mobile-nav">
-          <summary>Menu</summary>
-          <nav aria-label="Mobile navigation">
-            {links.map(([url, label]) => (
-              <a href={url}>{label}</a>
-            ))}
-            <a href="/contribute/">Contribute</a>
-            <a href="https://github.com/Astraforge-Labs">GitHub →</a>
-          </nav>
-        </details>
-      </div>
+      </details>
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap footer-grid">
+    <footer class:list={["pgft", { over: flight }]}>
+      <div class="wrap ft">
         <div>
-          <a class="brand" href="/">
-            <img src="/assets/icon.png" width="42" height="42" alt="" />
-            <span>
-              ASTRAFORGE <small>LABS</small>
-            </span>
-          </a>
-          <p>Independent AI research. Open by design.</p>
-        </div>
-        <div>
-          <h2>Explore</h2>
-          <a href="/research/">Research</a>
           <a href="/projects/">Projects</a>
-          <a href="/publications/">Publications</a>
+          <a href="/research/">Research</a>
+          <a href="/publications/">Notes</a>
           <a href="/updates/">Updates</a>
-        </div>
-        <div>
-          <h2>Organisation</h2>
           <a href="/about/">About</a>
-          <a href="/contribute/">Contribute</a>
-          <a href="https://github.com/Astraforge-Labs">GitHub →</a>
+          <a href="/contribute/">Join in</a>
           <a href="/rss.xml">RSS feed</a>
         </div>
         <div>
-          <h2>Policies</h2>
           <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms & licensing</a>
-          <a href="/security/">Responsible disclosure</a>
-          <a href="/ethics/">Research ethics</a>
+          <a href="/terms/">Terms</a>
+          <a href="/security/">Security</a>
+          <a href="/ethics/">Ethics</a>
+          <span>© {new Date().getFullYear()} AstraForge Labs</span>
         </div>
       </div>
-      <div class="wrap footer-bottom">
-        <span>© {new Date().getFullYear()} AstraForge Labs</span>
-        <span>Not-for-profit research initiative</span>
-      </div>
     </footer>
-    <script>
-      const root = document.documentElement;
-      try {
-        if (localStorage.getItem("af-theme") === "light")
-          root.dataset.theme = "light";
-      } catch {}
-      document.querySelector("#theme")?.addEventListener("click", () => {
-        const next = root.dataset.theme === "light" ? "dark" : "light";
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem("af-theme", next);
-        } catch {}
-      });
-    </script>
   </body>
 </html>

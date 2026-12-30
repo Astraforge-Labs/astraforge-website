@@ -1,0 +1,125 @@
+---
+// The view we are working towards: one glass surface that holds the day.
+// A day runs along the arc from sunrise to sunset. Saying yes moves the small
+// meetings and opens one long quiet stretch. Nothing here is live data.
+interface Props {
+  label?: boolean;
+}
+const { label = true } = Astro.props;
+const START = 8;
+const END = 18;
+const angle = (hour: number) => 180 - ((hour - START) / (END - START)) * 180;
+const beads = [
+  { what: "Team check-in", from: 9, to: 9, a: "9:00", b: "9:00" },
+  { what: "Supplier call", from: 10.25, to: 14.75, a: "10:15", b: "14:45" },
+  { what: "Code review", from: 11.5, to: 13.5, a: "11:30", b: "13:30" },
+  { what: "Patch window", from: 14, to: 16.25, a: "14:00", b: "16:15" },
+  { what: "Write the report", from: 16.75, to: 11.1, a: "16:45", b: "9:45" },
+];
+const order = (key: "from" | "to", bead: (typeof beads)[0]) =>
+  [...beads].sort((x, y) => x[key] - y[key]).indexOf(bead);
+const sources = ["Calendar", "Tasks", "Messages", "Code", "Security"];
+const needs = [
+  ["Say yes to the patch for two servers", "Security"],
+  ["Answer the question about the rollout", "Messages"],
+  ["Finish the report", "Tasks"],
+];
+const quiet = [angle(9.75), angle(12.5)];
+const at = (deg: number) =>
+  `${500 + 440 * Math.cos((deg * Math.PI) / 180)} ${460 - 400 * Math.sin((deg * Math.PI) / 180)}`;
+---
+
+<figure class="day" data-day>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="glass surface">
+    <div class="hello">
+      <div>
+        <p class="greet">Good morning.</p>
+        <p class="mute">Three things need you. The rest can wait.</p>
+      </div>
+      <ul class="from" aria-label="Brought together from">
+        {sources.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="arc">
+      <svg viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true">
+        <path class="way" d={`M${at(180)}A440 400 0 0 1 ${at(0)}`}></path>
+        <path
+          class="calm"
+          pathLength="1"
+          d={`M${at(quiet[0])}A440 400 0 0 1 ${at(quiet[1])}`}
+        ></path>
+      </svg>
+      <ol>
+        {beads.map((b) => (
+          <li
+            style={`--a0:${angle(b.from)}deg;--a1:${angle(b.to)}deg;--o0:${order("from", b)};--o1:${order("to", b)}`}
+          >
+            <span class="dot" />
+            <span class="tag">
+              <span class="t0">{b.a}</span>
+              <span class="t1">{b.b}</span> {b.what}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div class="core">
+        <span class="orb" aria-hidden="true">
+          <svg viewBox="-100 -126 200 252">
+            <path
+              fill="#ffd48f"
+              d="M0 -126C3 -40 9 -20 17 -14C24 -8 45 -3 100 0C45 3 24 8 17 14C9 20 3 40 0 126C-3 40 -9 20 -17 14C-24 8 -45 3 -100 0C-45 -3 -24 -8 -17 -14C-9 -20 -3 -40 0 -126Z"
+            ></path>
+          </svg>
+        </span>
+        <p class="free" aria-live="polite">
+          <strong data-free>45 min</strong>
+          <span>longest quiet time this morning</span>
+        </p>
+      </div>
+    </div>
+    <div class="low">
+      <div class="glass tip">
+        <p data-say>
+          I can move the supplier call and the code review to the afternoon.
+          That keeps 9:45 to 12:30 free for your report.
+        </p>
+        <button class="btn" type="button" data-yes>
+          Yes, do it
+        </button>
+      </div>
+      <ul class="glass needs">
+        {needs.map(([what, where]) => (
+          <li>
+            <span>{what}</span>
+            <span class="mute">{where}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  {label && (
+    <figcaption>
+      A design preview with example data. This is what we are working towards.
+      Version 0.1 does not look like this yet.
+    </figcaption>
+  )}
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-day]").forEach((day) => {
+    const yes = day.querySelector<HTMLButtonElement>("[data-yes]")!;
+    const say = day.querySelector<HTMLElement>("[data-say]")!;
+    const free = day.querySelector<HTMLElement>("[data-free]")!;
+    const ask = say.textContent!;
+    yes.addEventListener("click", () => {
+      const calm = day.classList.toggle("calmer");
+      say.textContent = calm
+        ? "Done. Your report has a quiet morning, and nobody lost a meeting."
+        : ask;
+      free.textContent = calm ? "2 h 45 min" : "45 min";
+      yes.textContent = calm ? "Undo" : "Yes, do it";
+    });
+  });
+</script>

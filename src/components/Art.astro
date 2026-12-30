@@ -1,0 +1,104 @@
+---
+// Small line drawings, one per tool.
+interface Props {
+  kind: "chat" | "plan" | "code" | "cops" | "ship" | "plug";
+}
+const { kind } = Astro.props;
+const dots = Array.from({ length: 45 }, (_, i) => ({
+  x: 12 + (i % 9) * 27,
+  y: 12 + Math.floor(i / 9) * 24,
+  i,
+}));
+---
+
+{kind === "chat" && (
+  <svg
+    viewBox="0 0 300 110"
+    preserveAspectRatio="xMinYMax meet"
+    aria-hidden="true"
+  >
+    <path class="g" d="M1 14h150v34H18l-17 13z" />
+    <path class="g" d="M20 27h92M20 37h64" />
+    <g class="mv t" style="--m:-14px">
+      <path class="o" d="M296 58H128v36h150l18 14z" />
+      <path class="o" d="M146 71h118M146 82h78" style="opacity:.6" />
+    </g>
+  </svg>
+)}
+{kind === "plan" && (
+  <svg
+    viewBox="0 0 300 110"
+    preserveAspectRatio="xMinYMax meet"
+    aria-hidden="true"
+  >
+    <path class="g" d="M1 4h84v105H1zM100 4h84v105h-84zM199 4h84v105h-84z" />
+    <path
+      class="gf"
+      d="M11 15h64v20H11zM11 43h64v20H11zM110 15h64v20h-64zM209 15h64v20h-64zM209 43h64v20h-64z"
+    />
+    <path class="of mv t" style="--m:99px" d="M110 71h64v24h-64z" />
+  </svg>
+)}
+{kind === "code" && (
+  <svg
+    viewBox="0 0 300 110"
+    preserveAspectRatio="xMinYMax meet"
+    aria-hidden="true"
+  >
+    <path class="g" d="M1 10h96M1 28h150M22 46h90M22 100h66" />
+    <path class="o t" pathLength="1" d="M22 64h190" />
+    <path class="o t" pathLength="1" d="M22 82h140" />
+    <path class="o" d="M3 73h10M8 68v10" />
+  </svg>
+)}
+{kind === "cops" && (
+  <svg
+    viewBox="0 0 300 110"
+    preserveAspectRatio="xMinYMax meet"
+    aria-hidden="true"
+  >
+    <path class="g" d="M1 12h170M1 34h210M1 56h130M1 78h190M1 100h96" />
+    <path
+      class="o mv t"
+      style="--m:12px"
+      d="M240 40l34 60h-68zM240 62v16M240 86v4"
+    />
+  </svg>
+)}
+{kind === "ship" && (
+  <svg
+    viewBox="0 0 300 110"
+    preserveAspectRatio="xMinYMax meet"
+    aria-hidden="true"
+  >
+    <path class="g" d="M30 60h70M130 60h70M230 60h40" />
+    <path class="o t" pathLength="1" d="M30 60h240" />
+    <g fill="#0d1016">
+      <circle class="g" cx="16" cy="60" r="14" style="fill:#12151c" />
+      <circle class="g" cx="115" cy="60" r="14" style="fill:#12151c" />
+      <circle class="g" cx="215" cy="60" r="14" style="fill:#12151c" />
+    </g>
+    <circle class="of" cx="279" cy="60" r="9" />
+  </svg>
+)}
+{kind === "plug" && (
+  <svg
+    viewBox="0 0 300 110"
+    preserveAspectRatio="xMinYMax meet"
+    aria-hidden="true"
+  >
+    {dots
+      .filter((d) => d.i % 9 < 8 && d.i % 2 === 0)
+      .map((d) => (
+        <path
+          class="g"
+          d={`M${d.x} ${d.y}L268 58`}
+          style="opacity:.32;stroke-width:1.2"
+        />
+      ))}
+    {dots.map((d) => (
+      <circle cx={d.x} cy={d.y} r="5" fill="#7a8290" />
+    ))}
+    <circle class="of" cx="276" cy="58" r="13" />
+  </svg>
+)}

@@ -1,52 +1,61 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EntryCard from "../../components/EntryCard.astro";
+import Rings from "../../components/Rings.astro";
 import { getCollection } from "astro:content";
 const sections = {
   research: {
     title: "Research",
     heading: "The frontier is a question.",
     description:
-      "Proposed directions for exploring machine intelligence, autonomous systems and the relationship between humans and AI.",
-  },
-  projects: {
-    title: "Projects",
-    heading: "Building with purpose.",
-    description:
-      "Open-source software and research prototypes from AstraForge Labs. Each project documents its capabilities and limitations.",
+      "Three directions we want to explore. No results are claimed yet, and each one says how it will be tested.",
   },
   publications: {
-    title: "Publications",
-    heading: "Ideas in the open.",
+    title: "Notes",
+    heading: "Thinking in the open.",
     description:
-      "Research notes, essays, technical findings and announcements. We distinguish statements of intent from experimental evidence.",
+      "Notes on what we plan, what we learn and what went wrong. We say when something is an intention and when it is a result.",
   },
 };
 export function getStaticPaths() {
-  return ["research", "projects", "publications"].map((section) => ({
+  return ["research", "publications"].map((section) => ({
     params: { section },
   }));
 }
 const section = Astro.params.section as keyof typeof sections;
 const info = sections[section];
+const day = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 const entries = (await getCollection(section)).sort(
   (a, b) =>
-    b.data.date.getTime() - a.data.date.getTime() ||
-    a.data.title.localeCompare(b.data.title),
+    b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id),
 );
+const lead = (body = "") =>
+  body.split("## Research question")[1]?.split("##")[0].trim();
 ---
 
 <Base title={info.title} description={info.description}>
-  <div class="wrap">
-    <header class="page-top">
-      <p class="eyebrow">{info.title}</p>
+  <section class="wrap top solo">
+    <Rings count={section === "research" ? 6 : 3} slow={40} />
+    <div>
       <h1>{info.heading}</h1>
-      <p>{info.description}</p>
-    </header>
-    <div class="directory cards two">
-      {entries.map((entry) => (
-        <EntryCard entry={entry} />
-      ))}
+      <p class="lead">{info.description}</p>
     </div>
+  </section>
+  <div class="wrap rows">
+    {entries.map((entry) => (
+      <a class="row" href={`/${section}/${entry.id}/`}>
+        <div>
+          <h2>{entry.data.title}</h2>
+          <p class="st" style="margin-top:12px">
+            {section === "research"
+              ? entry.data.status
+              : day.format(entry.data.date)}
+          </p>
+        </div>
+        <p class="lead">{lead(entry.body) ?? entry.data.summary}</p>
+      </a>
+    ))}
   </div>
 </Base>

@@ -3,41 +3,53 @@ import Base from "../layouts/Base.astro";
 const pages = {
   about: {
     title: "About",
-    heading: "Independent by conviction.",
+    heading: "Built in the open by Karthik.",
     description:
-      "AstraForge Labs is an independent, not-for-profit AI research initiative, not a claim of registered nonprofit status.",
+      "AstraForge Labs is an independent initiative. It makes open tools for people who spend too much of the day chasing work across apps.",
     blocks: [
       [
-        "Mission",
-        "Explore machine intelligence and build open tools that make emerging technology accessible and useful.",
+        "Why it exists",
+        "Good software should give time back. Too often it adds one more screen to check. We want to show that an assistant can bring the pieces together, stay under your control, and still be free for everyone to use, read and change.",
       ],
       [
-        "Open by design",
-        "We aim to publish transparent methods, source code and limitations. Our agenda includes machine reasoning, autonomous agents, responsible engineering and the societal implications of AI.",
+        "How we work",
+        "We build in public. We publish the source, say how things were tested and write down what does not work yet. When something is only an idea, we call it an idea.",
       ],
       [
-        "Public benefit",
-        "Our intention is to prioritise research and accessible innovation. We do not claim institutional affiliations, funding, accreditation or research outcomes that have not been established.",
+        "Who it is for",
+        "Anyone. You do not need to write code to take part. Telling us what makes your working day hard is a real contribution.",
+      ],
+      [
+        "What we do not claim",
+        "This is an independent initiative, not a registered nonprofit. We do not claim affiliations, funding, accreditation or results that have not been established.",
       ],
     ],
   },
   contribute: {
-    title: "Contribute",
-    heading: "Build in the open.",
+    title: "Join in",
+    heading: "There is a place for you here.",
     description:
-      "Join the conversation through public repositories, reproducible experiments and thoughtful research questions.",
+      "Ideas, bug reports, tests on your own PC, translations, documentation and code are all welcome.",
     blocks: [
       [
-        "Contribute code",
-        "Review project documentation and existing issues before proposing a change. Keep contributions focused, include tests where applicable and follow each repository’s licence.",
+        "Tell us about your day",
+        "What takes too long? What do you check again and again? Open an issue and describe it in your own words. That is how we decide what to build.",
       ],
       [
-        "Propose research",
-        "Share a well-defined question, evaluation method, relevant references and anticipated limitations via the relevant project repository.",
+        "Try it and report back",
+        "Run a project on your PC and tell us what broke or confused you. Say what you did, what you expected and what happened. Leave out passwords and private data.",
       ],
       [
-        "Report security concerns",
-        "Follow the responsible disclosure instructions for the affected repository. Avoid posting sensitive information publicly.",
+        "Build a part",
+        "Read the contribution guide and the open issues first. Keep a change small, add tests where they fit and follow the licence of that repository.",
+      ],
+      [
+        "Question the research",
+        "Suggest a better question, a fairer test or a source we missed. Disagreement is welcome.",
+      ],
+      [
+        "Found a security problem?",
+        "Please do not open a public issue. Follow the steps on the security page.",
       ],
     ],
   },
@@ -49,7 +61,7 @@ const pages = {
     blocks: [
       [
         "Website information",
-        "The site itself does not solicit personal details or use tracking cookies. A local browser preference stores the selected colour theme. Hosting infrastructure may process request information such as IP addresses for delivery and security.",
+        "The site itself does not solicit personal details or use tracking cookies. Nothing is stored in your browser. Hosting infrastructure may process request information such as IP addresses for delivery and security.",
       ],
       [
         "External services",
@@ -64,8 +76,7 @@ const pages = {
   terms: {
     title: "Terms & licensing",
     heading: "Terms & licensing",
-    description:
-      "Information on using the site and its linked open-source projects.",
+    description: "Information on using the site and the projects it links to.",
     blocks: [
       [
         "Research and software",
@@ -130,29 +141,40 @@ const item = pages[page];
 ---
 
 <Base title={item.title} description={item.description}>
-  <div class="wrap">
-    <header class="page-top">
-      <p class="eyebrow">{item.title}</p>
-      <h1>{item.heading}</h1>
-      <p>{item.description}</p>
-    </header>
-    <div class="article">
-      {item.blocks.map(([heading, copy]) => (
-        <section>
-          <h2>{heading}</h2>
-          <p>{copy}</p>
-        </section>
-      ))}
-      {page === "contribute" && (
-        <a class="button primary" href="https://github.com/Astraforge-Labs">
-          Explore repositories →
+  <section class="wrap top">
+    <h1>{item.heading}</h1>
+    <p class="lead">{item.description}</p>
+    {(page === "about" || page === "contribute") && (
+      <div class="acts" style="margin-top:32px">
+        {page === "about" ? (
+          <a class="btn" href="/contribute/">
+            Join in
+          </a>
+        ) : (
+          <a
+            class="btn"
+            href="https://github.com/Astraforge-Labs/Astraforge-Convergence/issues"
+          >
+            Open an issue
+          </a>
+        )}
+        <a class="lnk" href="https://github.com/Astraforge-Labs">
+          See the work on GitHub
         </a>
-      )}
-      {page === "security" && (
-        <a href="https://github.com/Astraforge-Labs">
-          Find the relevant repository →
-        </a>
-      )}
-    </div>
+      </div>
+    )}
+  </section>
+  <div class="wrap rows">
+    {item.blocks.map(([heading, copy]) => (
+      <section class="row">
+        <h2>{heading}</h2>
+        <p class="lead">{copy}</p>
+      </section>
+    ))}
+    {page === "security" && (
+      <a class="btn" href="https://github.com/Astraforge-Labs">
+        Find the repository
+      </a>
+    )}
   </div>
 </Base>

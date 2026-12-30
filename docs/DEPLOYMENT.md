@@ -17,4 +17,4 @@ GitHub Pages can serve dist/ using a dedicated Actions workflow with an uploaded
 Do not enable billing, paid workers, or additional services. The user reported that the domain may have been purchased through Zoho; verify the registrar and preserve all existing mail and account-verification records before DNS changes. A custom domain has its own registrar renewal fees.
 
 ## Current status
-Deployment requires the account holder's GitHub repository creation and Cloudflare authorisation. The user supplied astraforgelabs.com; SITE_URL defaults to https://astraforgelabs.com. DNS and certificate status have not been verified. For an initial pages.dev-only launch, explicitly set SITE_URL to the assigned Pages URL until the custom domain activates.
+Deployment requires the account holder's GitHub repository creation and Cloudflare authorisation. The user supplied astraforgelabs.com; SITE_URL defaults to https://astraforge-labs.pages.dev, because the domain did not answer on 30 December 2026. When it does, set SITE_URL to https://astraforgelabs.com.

@@ -1,6 +1,6 @@
 # AstraForge Labs website
 
-Static public website for the independent, not-for-profit AI research initiative. Astro, TypeScript, Markdown and CSS. No database, accounts or paid runtime.
+Static public website for the independent, open initiative. Astro, TypeScript, Markdown and CSS. No database, accounts or paid runtime.
 
 ## Local development
 

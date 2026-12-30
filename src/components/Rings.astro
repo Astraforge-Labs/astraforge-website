@@ -1,0 +1,36 @@
+---
+interface Props {
+  count: number;
+  slow?: number;
+}
+const { count, slow = 26 } = Astro.props;
+const r = Array.from(
+  { length: count },
+  (_, i) => 200 - i * Math.floor(150 / count),
+);
+---
+
+<svg class="rings" viewBox="0 0 420 420" aria-hidden="true">
+  {r.map((n) => (
+    <circle
+      cx="210"
+      cy="210"
+      r={n}
+      fill="none"
+      stroke="#3b424f"
+      stroke-width="1.5"
+    />
+  ))}
+  {r.map((n, i) => (
+    <g class="sat" style={`animation-duration:${slow + i * 13}s`}>
+      <circle
+        cx={210 + n}
+        cy="210"
+        r={Math.max(2, 7 - i)}
+        fill="#ffb65e"
+        transform={`rotate(${i * 97 + 200} 210 210)`}
+      />
+    </g>
+  ))}
+  <circle cx="210" cy="210" r="15" fill="#d9d3c8" />
+</svg>

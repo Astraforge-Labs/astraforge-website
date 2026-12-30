@@ -1,0 +1,145 @@
+---
+import Base from "../../layouts/Base.astro";
+import Art from "../../components/Art.astro";
+import Day from "../../components/Day.astro";
+const repository = "https://github.com/Astraforge-Labs/Astraforge-Convergence";
+const tools = [
+  [
+    "Orchestrator",
+    "Plan a sprint, drag tasks across the board, and let the assistant suggest what is missing.",
+    "plan",
+  ],
+  [
+    "Workbench",
+    "Open a repository, edit files, ask the AI for a change and create a draft pull request.",
+    "code",
+  ],
+  [
+    "Cops",
+    "Scan a branch for risky code, stored secrets, pipeline mistakes and vulnerable packages.",
+    "cops",
+  ],
+  [
+    "Deploy",
+    "Build GitHub Actions and Azure Pipelines files and start pipeline runs.",
+    "ship",
+  ],
+  [
+    "Chat",
+    "Talk to any model you added. Attach files, or data from a connected service.",
+    "chat",
+  ],
+  ["Connections", "45 services through one simple format.", "plug"],
+] as const;
+---
+
+<Base
+  title="AstraForge Convergence"
+  description="An open workspace that brings plans, code, checks and releases together, with the AI model you choose. Built in public by AstraForge Labs."
+>
+  <div
+    class="sky"
+    style="height:900px;bottom:auto;opacity:.55"
+    aria-hidden="true"
+  >
+    <img src="/assets/space.webp" alt="" width="1774" height="887" />
+  </div>
+  <section class="wrap" style="padding-top:64px;position:relative">
+    <h1
+      class="big"
+      style="background-image:linear-gradient(180deg,#f6f1e8 30%,#b7b0a5 60%,#ff9f45 88%)"
+    >
+      Convergence
+    </h1>
+    <div class="two" style="margin:30px 0 76px;align-items:end">
+      <p class="lead">
+        People lose hours every day moving between apps. Convergence is our open
+        attempt to give those hours back: one place for the work, and an AI you
+        choose that helps you through it.
+      </p>
+      <div class="acts">
+        <a class="btn" href={repository}>
+          Try version 0.1
+        </a>
+        <a class="lnk" href="#today">
+          What works today
+        </a>
+      </div>
+    </div>
+    <div class="tilt">
+      <Day />
+    </div>
+  </section>
+  <section class="wrap two">
+    <h2>Yours from top to bottom.</h2>
+    <dl class="spec" style="margin:0!important">
+      <div>
+        <dt>Runs on</dt>
+        <dd>Your own Windows PC</dd>
+      </div>
+      <div>
+        <dt>AI model</dt>
+        <dd>Yours, online or on your PC</dd>
+      </div>
+      <div>
+        <dt>Connections</dt>
+        <dd>45 services</dd>
+      </div>
+      <div>
+        <dt>Price</dt>
+        <dd>Free, with open source under AGPL-3.0</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="wrap" id="today">
+    <h2>What works today.</h2>
+    <p class="lead" style="margin:18px 0 44px">
+      Version 0.1 is an early release. These six tools are in it now.
+    </p>
+    <div class="bento">
+      {tools.map(([name, what, art]) => (
+        <div class="bx">
+          <h3>{name}</h3>
+          <p>{what}</p>
+          <Art kind={art} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap two" style="align-items:start">
+    <h2>What it does not do yet.</h2>
+    <ul class="plain lead">
+      <li>It does not organise your day. The picture above shows the goal.</li>
+      <li>It is for one person on one PC. There is no team sign&#8209;in.</li>
+      <li>
+        Connections were tested against simulated replies, not live accounts.
+      </li>
+      <li>The built-in checks do not replace a full security scanner.</li>
+    </ul>
+  </section>
+  <section class="wrap">
+    <h2 style="margin-bottom:44px">Running in three steps.</h2>
+    <ol class="steps">
+      <li>Install Python 3.11 or newer.</li>
+      <li>Download the repository and extract it.</li>
+      <li>Double-click Start-Astraforge.cmd. Your browser opens.</li>
+    </ol>
+  </section>
+  <section class="wrap two">
+    <h2>Help shape it.</h2>
+    <div>
+      <p class="lead">
+        Tell us what eats up your day, report what breaks, or take a task from
+        the list. Small help counts.
+      </p>
+      <div class="acts" style="margin-top:28px">
+        <a class="btn" href="/contribute/">
+          Join in
+        </a>
+        <a class="lnk" href={`${repository}/blob/main/README.md`}>
+          Read the guide
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

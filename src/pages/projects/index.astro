@@ -1,0 +1,78 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+const entries = (await getCollection("projects")).sort((a, b) =>
+  b.id.localeCompare(a.id),
+);
+---
+
+<Base
+  title="Projects"
+  description="Tools that AstraForge Labs builds in public. Each project says what it can do and what it cannot."
+>
+  <section class="wrap top">
+    <h1>Built in public, for everyone.</h1>
+    <p class="lead">
+      We make tools we would want to give a friend. Each one says what it can do
+      and what it cannot.
+    </p>
+  </section>
+  <div class="wrap rows">
+    {entries.map((entry) => (
+      <article class="pr">
+        <div>
+          <p class="st">{entry.data.status}</p>
+          <h2>{entry.data.title}</h2>
+          <p class="mute">{entry.data.summary}</p>
+          <a
+            class="btn"
+            href={`/projects/${entry.id}/`}
+            style="margin-top:auto"
+          >
+            {entry.id === "convergence"
+              ? "See Convergence"
+              : `See ${entry.data.title}`}
+          </a>
+        </div>
+        <div class="scene" aria-hidden="true">
+          {entry.id === "convergence" ? (
+            <>
+              <div class="aurora" />
+              <div class="glass mini">
+                <svg viewBox="0 0 320 190">
+                  <path
+                    d="M20 170A140 140 0 0 1 300 170"
+                    fill="none"
+                    stroke="#ced9f5"
+                    stroke-opacity=".5"
+                    stroke-width="2"
+                    stroke-dasharray="1 8"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M58 74A140 140 0 0 1 188 33"
+                    fill="none"
+                    stroke="#ffb35c"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                  />
+                  <g fill="#eef2ff">
+                    <circle cx="27" cy="128" r="6" />
+                    <circle cx="240" cy="55" r="6" />
+                    <circle cx="282" cy="101" r="6" />
+                  </g>
+                  <path
+                    fill="#ffd48f"
+                    d="M160 88C162 122 167 133 200 138C167 143 162 154 160 188C158 154 153 143 120 138C153 133 158 122 160 88Z"
+                  />
+                </svg>
+              </div>
+            </>
+          ) : (
+            <img src="/assets/metal.webp" alt="" width="1650" height="1200" />
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

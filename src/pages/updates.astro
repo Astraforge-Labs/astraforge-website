@@ -1,34 +1,41 @@
 ---
 import Base from "../layouts/Base.astro";
-import EntryCard from "../components/EntryCard.astro";
 import { getCollection } from "astro:content";
 const entries = [
   ...(await getCollection("publications")),
   ...(await getCollection("projects")),
 ].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const day = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
 <Base
   title="Updates"
-  description="AstraForge Labs research notes and project information."
+  description="What is new at AstraForge Labs: notes and projects, newest first."
 >
-  <div class="wrap">
-    <header class="page-top">
-      <p class="eyebrow">Updates</p>
-      <h1>Follow the work.</h1>
-      <p>
-        Research notes and project milestones, as documented. Subscribe through
-        the{" "}
-        <a class="text-link" href="/rss.xml">
-          RSS feed →
-        </a>
-        .
-      </p>
-    </header>
-    <div class="directory cards two">
-      {entries.map((entry) => (
-        <EntryCard entry={entry} />
-      ))}
-    </div>
+  <section class="wrap top">
+    <h1>Follow along.</h1>
+    <p class="lead">
+      Notes and projects, newest first. You can also follow them with the{" "}
+      <a class="inline" href="/rss.xml">
+        RSS feed
+      </a>
+      .
+    </p>
+  </section>
+  <div class="wrap rows">
+    {entries.map((entry) => (
+      <a class="row" href={`/${entry.collection}/${entry.id}/`}>
+        <div>
+          <h2>{entry.data.title}</h2>
+          <p class="st" style="margin-top:12px">
+            {day.format(entry.data.date)}
+          </p>
+        </div>
+        <p class="lead">{entry.data.summary}</p>
+      </a>
+    ))}
   </div>
 </Base>

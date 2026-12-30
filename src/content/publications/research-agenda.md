@@ -6,7 +6,7 @@ status: Agenda
 date: 2026-12-30
 ---
 
-AstraForge Labs is an independent, not-for-profit AI research initiative. Our proposed research brings together machine intelligence, autonomous engineering and human–AI collaboration.
+AstraForge Labs is an independent, open initiative. Our proposed research brings together machine intelligence, autonomous engineering and human–AI collaboration.
 
 ## Research through engineering
 

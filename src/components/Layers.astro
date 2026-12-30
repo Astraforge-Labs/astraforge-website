@@ -1,0 +1,51 @@
+---
+const layers = [
+  [
+    "You",
+    "The final say on every change",
+    '<path fill="#ffb65e" d="M50 0C53 36 64 47 100 50C64 53 53 64 50 100C47 64 36 53 0 50C36 47 47 36 50 0Z"/>',
+  ],
+  [
+    "AI model",
+    "Yours, online or on your PC",
+    '<g fill="none" stroke="#a9b0bc" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="30"/></g><circle cx="50" cy="50" r="12" fill="#a9b0bc"/><circle cx="82.5" cy="17.5" r="5" fill="#ffb65e"/>',
+  ],
+  [
+    "Convergence",
+    "Runs on your own Windows PC",
+    '<path fill="#c9c4bc" d="M47 2V32L36 54L16 62ZM30 66L20 92H4L14 72ZM53 2L98 94H78L53 32Z"/>',
+  ],
+  [
+    "Your tools",
+    "45 connections",
+    '<g fill="#a9b0bc"><circle cx="10" cy="10" r="4.6"/><circle cx="30" cy="10" r="4.6"/><circle cx="50" cy="10" r="4.6"/><circle cx="70" cy="10" r="4.6"/><circle cx="90" cy="10" r="4.6"/><circle cx="10" cy="30" r="4.6"/><circle cx="30" cy="30" r="4.6"/><circle cx="50" cy="30" r="4.6"/><circle cx="70" cy="30" r="4.6"/><circle cx="90" cy="30" r="4.6"/><circle cx="10" cy="50" r="4.6"/><circle cx="30" cy="50" r="4.6"/><circle cx="50" cy="50" r="4.6"/><circle cx="70" cy="50" r="4.6"/><circle cx="90" cy="50" r="4.6"/><circle cx="10" cy="70" r="4.6"/><circle cx="30" cy="70" r="4.6"/><circle cx="50" cy="70" r="4.6"/><circle cx="70" cy="70" r="4.6"/><circle cx="90" cy="70" r="4.6"/><circle cx="10" cy="90" r="4.6"/><circle cx="30" cy="90" r="4.6"/><circle cx="50" cy="90" r="4.6"/><circle cx="70" cy="90" r="4.6"/><circle cx="90" cy="90" r="4.6"/></g>',
+  ],
+];
+const stack = layers.map((l, i) => ({ art: l[2], i })).reverse();
+---
+
+<div class="cols wrap">
+  <div>
+    <h2>Four layers. You hold the top one.</h2>
+    <dl class="spec">
+      {layers.map(([n, d], i) => (
+        <div class={`q${i + 1}`}>
+          <dt>{n}</dt>
+          <dd>{d}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="iso" aria-hidden="true">
+    <div class="a" style="--n:turn">
+      {stack.map(({ art, i }) => (
+        <div class={`pl p${i + 1} a`} style={`--n:part;--t:80%;--i:${1.5 - i}`}>
+          <div></div>
+          <div>
+            <svg viewBox="0 0 100 100" set:html={art} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

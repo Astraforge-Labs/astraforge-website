@@ -1,8 +1,8 @@
 ---
 title: AstraForge AI
-summary: A local Windows AI workspace for model chat, project context and experimentation with local or configured providers.
+summary: A private AI workspace for Windows. Chats and projects stay on your PC, and it works with models on your own machine.
 category: Local AI systems
-status: v1.3.0 · Documented release
+status: Version 1.3.0
 date: 2026-12-30
 repository: https://github.com/Astraforge-Labs/AstraForgeAI
 featured: true

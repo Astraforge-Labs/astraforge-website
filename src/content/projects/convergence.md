@@ -1,8 +1,8 @@
 ---
 title: AstraForge Convergence
-summary: An AI-native, open-source workspace connecting software planning, code review, security scanning and deployment workflows.
+summary: An open workspace that brings plans, code, checks and releases together, with the AI model you choose.
 category: Autonomous engineering
-status: v0.1 · Early development
+status: Version 0.1, early development
 date: 2026-12-30
 repository: https://github.com/Astraforge-Labs/Astraforge-Convergence
 featured: true
