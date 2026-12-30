@@ -16,7 +16,6 @@ const pages = [
   "/research/machine-intelligence/",
   "/research/human-ai/",
   "/projects/convergence/",
-  "/projects/astraforge-ai/",
   "/publications/research-agenda/",
 ];
 test("all pages load, have titles, descriptions, canonicals and fit viewport", async ({
@@ -180,4 +179,15 @@ test("internal links and feeds", async ({ page, request }) => {
     "/fonts/mona-sans.woff2",
   ])
     expect((await request.get(href)).status(), href).toBe(200);
+});
+
+test("a project that is not public any more is not linked anywhere", async ({
+  page,
+}) => {
+  for (const path of pages) {
+    await page.goto(path);
+    await expect(
+      page.locator("a[href*='AstraForgeAI'],a[href*='astraforge-ai']"),
+    ).toHaveCount(0);
+  }
 });
