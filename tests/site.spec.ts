@@ -17,6 +17,7 @@ const pages = [
   "/research/human-ai/",
   "/projects/convergence/",
   "/publications/research-agenda/",
+  "/publications/convergence-1-0-release-candidate/",
 ];
 test("all pages load, have titles, descriptions, canonicals and fit viewport", async ({
   page,
@@ -107,9 +108,9 @@ test("the star and the plates follow the scroll", async ({ page }) => {
 test("saying yes clears the morning, and undo brings it back", async ({
   page,
 }) => {
-  await page.goto("/projects/convergence/");
+  await page.goto("/");
   const day = page.locator("[data-day]");
-  await expect(day).toContainText("Version 0.1 does not look like this yet");
+  await expect(day).toContainText("does not rearrange it like this yet");
   await expect(day.locator("[data-free]")).toHaveText("45 min");
   await day.getByRole("button", { name: "Yes, do it" }).click();
   await expect(day.locator("[data-free]")).toHaveText("2 h 45 min");

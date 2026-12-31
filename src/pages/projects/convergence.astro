@@ -1,41 +1,88 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Art from "../../components/Art.astro";
-import Day from "../../components/Day.astro";
 const repository = "https://github.com/Astraforge-Labs/Astraforge-Convergence";
 const tools = [
   [
+    "Chat",
+    "Ask in your own words. It finds things, creates tickets and events, and reads and makes Word, Excel and PDF files.",
+    "chat",
+  ],
+  [
     "Orchestrator",
-    "Plan a sprint, drag tasks across the board, and let the assistant suggest what is missing.",
+    "Boards with your own states and fields, sprints, a backlog, a calendar and rules. Sync with Jira and Azure Boards.",
     "plan",
   ],
   [
     "Workbench",
-    "Open a repository, edit files, ask the AI for a change and create a draft pull request.",
+    "Work on GitHub, GitLab and Azure Repos. Ask about the code, change it, and open a draft pull request.",
     "code",
   ],
   [
     "Cops",
-    "Scan a branch for risky code, stored secrets, pipeline mistakes and vulnerable packages.",
+    "Scan branches, bring in results of other scanners, and prove that a fix worked instead of being silenced.",
     "cops",
   ],
   [
     "Deploy",
-    "Build GitHub Actions and Azure Pipelines files and start pipeline runs.",
+    "Releases with approvals, freezes and test results. Only the exact version that was approved goes out.",
     "ship",
   ],
-  [
-    "Chat",
-    "Talk to any model you added. Attach files, or data from a connected service.",
-    "chat",
-  ],
   ["Connections", "45 services through one simple format.", "plug"],
+] as const;
+const shots = [
+  [
+    "files",
+    "Give it a file, get work back",
+    "A chat answer that turned an offer into a table, with buttons to save it as Excel or PDF",
+  ],
+  [
+    "board",
+    "One board, shaped by your team",
+    "The planning board of an example shop with tickets in four columns",
+  ],
+  [
+    "calendar",
+    "Your events beside sprints and releases",
+    "A month in the calendar with events and a sprint",
+  ],
+  [
+    "view",
+    "Ask for a page that did not exist",
+    "A page with a chart of the work left until a deadline",
+  ],
+] as const;
+const teams = [
+  [
+    "Separate by design",
+    "Teams do not see each other's work. On a server, the database checks this again.",
+  ],
+  [
+    "The AI has your rights",
+    "It sees and changes only what you may. It can never approve a release or an exception.",
+  ],
+  [
+    "Two people for what matters",
+    "Whoever asks for something important does not decide it alone.",
+  ],
+  [
+    "Your company sign-in",
+    "OpenID Connect, SAML through Keycloak, and accounts that come and go by SCIM.",
+  ],
+  [
+    "Private stays private",
+    "Your chats, to-dos and own calendar are yours. Passwords and keys are taken out before a text goes to a model.",
+  ],
+  [
+    "Astra Talk",
+    "Messages inside your workspace. Off until your company turns it on, and not end-to-end encrypted.",
+  ],
 ] as const;
 ---
 
 <Base
   title="AstraForge Convergence"
-  description="An open workspace that brings plans, code, checks and releases together, with the AI model you choose. Built in public by AstraForge Labs."
+  description="An open workspace that brings plans, code, checks and releases together, with the AI model you choose. For one person or a whole team, on your own machines."
 >
   <div
     class="sky"
@@ -53,29 +100,42 @@ const tools = [
     </h1>
     <div class="two" style="margin:30px 0 76px;align-items:end">
       <p class="lead">
-        People lose hours every day moving between apps. Convergence is our open
-        attempt to give those hours back: one place for the work, and an AI you
-        choose that helps you through it.
+        People lose hours every day moving between apps. Convergence is one
+        place for the work, and an AI you choose that turns your words into
+        tickets, plans, documents and code. Version 1.0 is a release candidate.
       </p>
       <div class="acts">
         <a class="btn" href={repository}>
-          Try version 0.1
+          Try the release candidate
         </a>
         <a class="lnk" href="#today">
-          What works today
+          What is in it
         </a>
       </div>
     </div>
-    <div class="tilt">
-      <Day />
-    </div>
+    <figure class="real">
+      <img
+        src="/assets/app-home.webp"
+        alt="The first page of Convergence: the day as an arc, a question box, and an own to-do list"
+        width="1440"
+        height="900"
+        fetchpriority="high"
+      />
+      <figcaption>Version 1.0.0rc1, with invented example data.</figcaption>
+    </figure>
   </section>
   <section class="wrap two">
     <h2>Yours from top to bottom.</h2>
     <dl class="spec" style="margin:0!important">
       <div>
         <dt>Runs on</dt>
-        <dd>Your own Windows PC</dd>
+        <dd>
+          Your PC, or your own server
+        </dd>
+      </div>
+      <div>
+        <dt>Made for</dt>
+        <dd>One person, or teams with separate rights</dd>
       </div>
       <div>
         <dt>AI model</dt>
@@ -101,14 +161,17 @@ const tools = [
       </p>
       <p style="margin-top:18px">
         If your organisation does not let its data leave, use a model on your
-        own machine. What you ask it stays there, and its answers are simpler.
+        own machine. What you ask it stays there. A small model does less: it
+        can stop halfway in a request with many steps, so ask for one step at a
+        time.
       </p>
     </div>
   </section>
   <section class="wrap" id="today">
-    <h2>What works today.</h2>
+    <h2>What is in version 1.0.</h2>
     <p class="lead" style="margin:18px 0 44px">
-      Version 0.1 is an early release. These six tools are in it now.
+      Version 0.1 was six tools for one person. These are the same six, grown
+      up. Small changes happen at once, with Undo. Large ones wait for your yes.
     </p>
     <div class="bento">
       {tools.map(([name, what, art]) => (
@@ -120,11 +183,52 @@ const tools = [
       ))}
     </div>
   </section>
+  <section class="wrap">
+    <h2 style="margin-bottom:44px">See it at work.</h2>
+    <div class="shots">
+      {shots.map(([file, name, alt]) => (
+        <figure class="real">
+          <img
+            src={`/assets/app-${file}.webp`}
+            alt={alt}
+            width="1440"
+            height="900"
+            loading="lazy"
+          />
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section class="wrap two" style="align-items:start">
+    <div>
+      <h2>Now for teams too.</h2>
+      <p class="lead" style="margin-top:22px">
+        Run it on a server of your own. Strict where it protects people, and out
+        of the way everywhere else.
+      </p>
+    </div>
+    <dl class="tell">
+      {teams.map(([name, what]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{what}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
   <section class="wrap two" style="align-items:start">
     <h2>What it does not do yet.</h2>
     <ul class="plain lead">
-      <li>It does not organise your day. The picture above shows the goal.</li>
-      <li>It is for one person on one PC. There is no team sign&#8209;in.</li>
+      <li>
+        One request that sets up a whole project from a file is not reliable
+        yet, above all with a small model. We are working on that next.
+      </li>
+      <li>
+        It is a release candidate. Try it with work that you can afford to lose,
+        and keep a backup.
+      </li>
+      <li>No independent security test has been done yet.</li>
       <li>
         Connections were tested against simulated replies, not live accounts.
       </li>
@@ -138,6 +242,13 @@ const tools = [
       <li>Download the repository and extract it.</li>
       <li>Double-click Start-Astraforge.cmd. Your browser opens.</li>
     </ol>
+    <p class="lead" style="margin-top:34px">
+      For Linux, macOS or a server for your team,{" "}
+      <a class="inline" href={`${repository}/blob/main/docs/START_HERE.md`}>
+        choose the way that fits you
+      </a>
+      .
+    </p>
   </section>
   <section class="wrap two">
     <h2>Help shape it.</h2>
