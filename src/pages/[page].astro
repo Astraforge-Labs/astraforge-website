@@ -141,7 +141,16 @@ const item = pages[page];
 ---
 
 <Base title={item.title} description={item.description}>
-  <section class="wrap top">
+  <section class={page === "about" ? "wrap top who" : "wrap top"}>
+    {page === "about" && (
+      <img
+        src="/assets/karthik.webp"
+        alt="Karthik, who started AstraForge Labs"
+        width="880"
+        height="880"
+        fetchpriority="high"
+      />
+    )}
     <h1>{item.heading}</h1>
     <p class="lead">{item.description}</p>
     {(page === "about" || page === "contribute") && (

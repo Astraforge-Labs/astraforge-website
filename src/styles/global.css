@@ -2080,3 +2080,27 @@ main {
   color: var(--mute);
   max-width: 54ch;
 }
+
+/* the person behind it, on the About page */
+.who img {
+  width: min(320px, 72vw);
+  height: auto;
+  border-radius: 14px;
+  margin-bottom: 34px;
+}
+@media (min-width: 901px) {
+  .who {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    column-gap: 72px;
+    align-content: start;
+  }
+  .who > * {
+    grid-column: 1;
+  }
+  .who img {
+    grid-area: 1 / 2 / span 4 / 3;
+    width: 340px;
+    margin: 0;
+  }
+}
