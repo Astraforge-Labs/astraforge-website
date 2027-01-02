@@ -572,6 +572,7 @@ h2.wrap {
     padding 0.3s;
 }
 .spec dt {
+  white-space: nowrap;
   font-weight: 600;
   font-stretch: 112%;
 }

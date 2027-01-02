@@ -30,6 +30,38 @@ const tools = [
   ],
   ["Connections", "45 services through one simple format.", "plug"],
 ] as const;
+const editions = [
+  [
+    "Personal edition",
+    "For one person on one computer.",
+    [
+      ["Runs on", "Windows 10 or 11, macOS, Linux"],
+      ["You need", "Python 3.11 to 3.13, nothing else"],
+      ["Sign-in", "None. Only your computer can reach it"],
+      ["First start", "About 2 minutes"],
+    ],
+    [
+      "Install Python, if you do not have it.",
+      "Download the ZIP and extract it.",
+      "On Windows, double-click Start-Astraforge.cmd. On macOS or Linux, run python3 -m astraforge in the folder.",
+    ],
+  ],
+  [
+    "Server edition",
+    "For teams, with accounts and permissions.",
+    [
+      ["Runs on", "Docker, Linux, Windows Server 2022 or newer, Azure"],
+      ["You need", "Docker with Compose, or Python and PostgreSQL 15 to 17"],
+      ["Sign-in", "Password and authenticator app, or single sign-on"],
+      ["First start", "About 10 minutes for a trial"],
+    ],
+    [
+      "Install Docker and start it.",
+      "Download the ZIP and extract it.",
+      "On Windows, double-click Start-Server.cmd. On macOS or Linux, run sh deploy/container/start.sh in the folder.",
+    ],
+  ],
+] as const;
 const shots = [
   [
     "files",
@@ -67,7 +99,7 @@ const teams = [
   ],
   [
     "Your company sign-in",
-    "OpenID Connect, SAML through Keycloak, and accounts that come and go by SCIM.",
+    "Single sign-on with Entra ID, Okta and other OpenID Connect providers, SAML through Keycloak, and accounts that come and go by SCIM.",
   ],
   [
     "Private stays private",
@@ -105,8 +137,8 @@ const teams = [
         tickets, plans, documents and code. Version 1.0 is a release candidate.
       </p>
       <div class="acts">
-        <a class="btn" href={repository}>
-          Try the release candidate
+        <a class="btn" href="#start">
+          Download and start
         </a>
         <a class="lnk" href="#today">
           What is in it
@@ -116,12 +148,12 @@ const teams = [
     <figure class="real">
       <img
         src="/assets/app-home.webp"
-        alt="The first page of Convergence: the day as an arc, a question box, and an own to-do list"
+        alt="The first page of Convergence: the day as an arc, a small robot above the question box, and a personal to-do list"
         width="1440"
         height="900"
         fetchpriority="high"
       />
-      <figcaption>Version 1.0.0rc1, with invented example data.</figcaption>
+      <figcaption>Version 1.0.0rc1, with sample data.</figcaption>
     </figure>
   </section>
   <section class="wrap two">
@@ -153,9 +185,10 @@ const teams = [
     <h2>Which AI to connect.</h2>
     <div class="lead">
       <p>
-        Connect the strongest model you can, with an API key or your ChatGPT
-        plan. It understands more, asks less and makes fewer mistakes. The
-        provider may charge you for it.
+        Connect the strongest model you can, with an API key. The personal
+        edition also works with your ChatGPT plan. A strong model understands
+        more, asks less and makes fewer mistakes. The provider may charge you
+        for it.
       </p>
       <p style="margin-top:18px">
         If your organisation does not let its data leave, use a model on your
@@ -219,41 +252,73 @@ const teams = [
     <h2>What it does not do yet.</h2>
     <ul class="plain lead">
       <li>
-        One request that sets up a whole project from a file is not reliable
-        yet, above all with a small model. We are working on that next.
+        It is a release candidate for evaluation and test projects, not for
+        production or confidential data. Keep a backup.
       </li>
       <li>
-        It is a release candidate. Try it with work that you can afford to lose,
-        and keep a backup.
+        How often it understands you depends on the model. A small model can
+        stop halfway in a large request, such as setting up a project from a
+        file.
+      </li>
+      <li>
+        The chat does not reach everything. Some changes still work only by
+        hand.
       </li>
       <li>No independent security test has been done yet.</li>
       <li>
-        Connections were tested against simulated replies, not live accounts.
+        OpenAI and single sign-on with Entra ID were tried with real accounts.
+        The other connections were tested against simulated replies only.
       </li>
       <li>The built-in checks do not replace a full security scanner.</li>
     </ul>
   </section>
-  <section class="wrap">
-    <h2 style="margin-bottom:44px">Running in three steps.</h2>
-    <ol class="steps">
-      <li>Install Python 3.11 or newer.</li>
-      <li>Download the repository and extract it.</li>
-      <li>Double-click Start-Astraforge.cmd. Your browser opens.</li>
-    </ol>
-    <p class="lead" style="margin-top:34px">
-      For Linux, macOS or a server for your team,{" "}
-      <a class="inline" href={`${repository}/blob/main/docs/START_HERE.md`}>
-        choose the way that fits you
-      </a>
-      .
+  <section class="wrap" id="start">
+    <h2>Two editions. Three steps each.</h2>
+    <p class="lead" style="margin:18px 0 34px">
+      Both are free and the same code. Start with the personal edition, and move
+      your work to a server later if you want to.
     </p>
+    <a class="btn" href={`${repository}/archive/refs/heads/main.zip`}>
+      Download the ZIP
+    </a>
+    {editions.map(([name, who, facts, steps]) => (
+      <div style="margin-top:64px">
+        <h3 style="font-size:28px">{name}</h3>
+        <p class="lead" style="margin:10px 0 24px">
+          {who}
+        </p>
+        <dl class="spec" style="margin:0 0 30px!important">
+          {facts.map(([what, value]) => (
+            <div>
+              <dt>{what}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ol class="steps">
+          {steps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <p class="lead" style="margin-top:34px">
+      The server starts at https://localhost and shows a one-time code for the
+      first administrator. For a server that your team can reach, there are
+      guides for containers, Linux, Windows Server and Azure.
+    </p>
+    <div class="acts" style="margin-top:24px">
+      <a class="lnk" href={`${repository}/blob/main/docs/START_HERE.md`}>
+        Choose an installation
+      </a>
+    </div>
   </section>
   <section class="wrap two">
     <h2>Help shape it.</h2>
     <div>
       <p class="lead">
-        Tell us what eats up your day, report what breaks, or take a task from
-        the list. Small help counts.
+        Tell us what eats up your day, report what breaks, or pick an open
+        issue. Small help counts.
       </p>
       <div class="acts" style="margin-top:28px">
         <a class="btn" href="/contribute/">

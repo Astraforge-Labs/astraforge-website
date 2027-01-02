@@ -3,7 +3,7 @@ title: AstraForge Convergence
 summary: An open workspace that brings plans, code, checks and releases together, with the AI model you choose. For one person or a whole team.
 category: Autonomous engineering
 status: Version 1.0.0rc1, release candidate
-date: 2026-12-31
+date: 2027-01-02
 repository: https://github.com/Astraforge-Labs/Astraforge-Convergence
 featured: true
 ---
